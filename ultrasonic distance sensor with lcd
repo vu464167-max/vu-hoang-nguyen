@@ -1,1 +1,38 @@
+#include <Wire.h>
+#include <LiquidCrystal_I2C.h>
 
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+long duration;
+long distance;
+
+void setup()
+{
+  pinMode(10, OUTPUT); 
+  pinMode(9, INPUT);   
+  lcd.init();
+  lcd.backlight();
+}
+
+void loop()
+{
+ 
+  digitalWrite(10, LOW);
+  delay(2);
+  digitalWrite(10, HIGH);
+  delay(10);
+  digitalWrite(10, LOW);
+  duration = pulseIn(9, HIGH);
+  distance = duration / 58;
+
+  lcd.setCursor(0,0);
+  if (distance > 0 && distance <= 150) {
+    lcd.clear();
+    lcd.print("Hello");
+  } else {
+    lcd.clear();
+    lcd.print(" k quet dc  ");
+  }
+
+
+}
